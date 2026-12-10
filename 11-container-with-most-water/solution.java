@@ -1,12 +1,20 @@
 class Solution {
-    public boolean isSubsequence(String s, String t) {
-        int j=0,i=0;
-        while(i<t.length() && j<s.length()){
-            if(t.charAt(i)==s.charAt(j)){
-                j++;
+    public int maxArea(int[] height) {
+        int left=0;
+        int right=height.length-1;
+        int max=0;
+        while(left<right){
+            int width=right-left;
+            int h=Math.min(height[left],height[right]);
+            int area=width*h;
+            max=Math.max(area,max);
+            if(height[left]<height[right]){
+                left++;
             }
-            i++;
+            else{
+                right--;
+            }
         }
-        return j==s.length();
+        return max;
     }
 }
